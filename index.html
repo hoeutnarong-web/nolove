@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do you love me?</title>
+<meta name="claude:search" content="A playful love question page asking Do you love me? The No button runs away and only Yes can be pressed. Pressing Yes shows blooming flowers and colorful stickers on a pink background.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Kantumruy+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffdbe7;--card:#fff8fb;--ink:#7a1140;--yes:#e8246a;--no:#fff;--line:#f59ab8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#3a0d24;--card:#551536;--ink:#ffe0ec;--no:#6d2449;--line:#b84a77}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#3a0d24;--card:#551536;--ink:#ffe0ec;--no:#6d2449;--line:#b84a77}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Kantumruy Pro',sans-serif;display:grid;place-items:center;overflow:hidden;padding:16px;text-align:center}
+main{background:var(--card);border:3px dashed var(--line);border-radius:36px;padding:36px 20px;width:min(100%,420px)}
+.face{font-size:84px;line-height:1.2}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,10vw,46px);margin:12px 0 28px;line-height:1.4}
+.row{display:flex;justify-content:center;align-items:center;gap:20px;min-height:90px}
+button{font:700 22px 'Kantumruy Pro',sans-serif;border-radius:99px;padding:12px 34px;cursor:pointer;border:3px solid var(--yes);touch-action:none}
+#yes{background:var(--yes);color:#fff;transition:transform .2s}
+#no{background:var(--no);color:var(--ink);transition:left .15s,top .15s;white-space:nowrap}
+#no.run{position:fixed;z-index:5}
+#msg{min-height:1.6em;margin:12px 0 0}
+#win{display:none}
+#win h1{margin-bottom:8px}
+svg{width:100%;max-width:300px}
+.bloom{animation:pop .7s both cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.st{position:fixed;font-size:42px;pointer-events:none;animation:float linear infinite;top:100%}
+@keyframes float{to{transform:translateY(-120vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+  <section id="ask">
+    <div class="face" id="face">🥺</div>
+    <h1>Do you love me?</h1>
+    <div class="row"><button id="yes">Yes 💖</button><button id="no" tabindex="-1">No 🙈</button></div>
+    <p id="msg" aria-live="polite"></p>
+  </section>
+  <section id="win">
+    <h1>Yayyy! 🥰</h1>
+    <p>ខ្ញុំក៏ស្រលាញ់អ្នកដែរ 💕</p>
+    <svg id="flowers" viewBox="0 0 300 300" role="img" aria-label="ភួងផ្កា"></svg>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),no=$('no'),yes=$('yes');
+const texts=['ចុចមិនបានទេ 😜','គិតម្ដងទៀតមើល 🥺','ចុច Yes ទៅណា 💗','រត់ទៀតហើយ 🏃‍♀️','មានតែ Yes ទេ 😘'];
+let n=0;
+function flee(e){
+  if(e&&e.cancelable)e.preventDefault();
+  if(!no.classList.contains('run')){
+    const gap=document.createElement('span');gap.style.width=no.offsetWidth+'px';
+    no.after(gap);document.body.appendChild(no);no.classList.add('run');
+  }
+  const w=no.offsetWidth,h=no.offsetHeight,y=yes.getBoundingClientRect();
+  const px=e&&e.clientX||0,py=e&&e.clientY||0;
+  let x,t;
+  for(let i=0;i<60;i++){
+    x=12+Math.random()*Math.max(0,innerWidth-w-24);
+    t=40+Math.random()*Math.max(0,innerHeight-h-80);
+    const hitsYes=x<y.right+30&&x+w>y.left-30&&t<y.bottom+30&&t+h>y.top-30;
+    if(!hitsYes&&Math.hypot(x+w/2-px,t+h/2-py)>130)break;
+  }
+  no.style.left=x+'px';no.style.top=t+'px';
+  $('msg').textContent=texts[n%texts.length];
+  n++;
+  yes.style.transform='scale('+Math.min(1+n*.04,1.3)+')';
+}
+['pointerenter','pointerdown','click'].forEach(k=>no.addEventListener(k,flee));
+no.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+addEventListener('pointermove',e=>{
+  if($('ask').hidden)return;
+  const r=no.getBoundingClientRect();
+  if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<80)flee(e);
+});
+yes.onclick=()=>{
+  no.remove();$('ask').hidden=true;$('win').style.display='block';
+  const spots=[[150,70,'#ff4f81'],[85,100,'#ffb000'],[215,100,'#a66bff'],[120,150,'#ff7ab8'],[185,150,'#ff5a4d'],[55,165,'#4db8ff'],[245,165,'#ff86d0']];
+  let s=spots.map(p=>`<path d="M150 290Q${p[0]} 230 ${p[0]} ${p[1]}" stroke="#3f9b52" stroke-width="5" fill="none"/>`).join('');
+  s+=spots.map((p,i)=>{
+    let f='';
+    for(let a=0;a<360;a+=60)f+=`<ellipse cx="${p[0]}" cy="${p[1]-20}" rx="14" ry="22" fill="${p[2]}" transform="rotate(${a} ${p[0]} ${p[1]})"/>`;
+    return `<g class="bloom" style="animation-delay:${i*.18}s">${f}<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="#ffe14d"/></g>`;
+  }).join('');
+  $('flowers').innerHTML=s+'<path d="M150 252l-34-17v34zM150 252l34-17v34z" fill="#e8246a"/><circle cx="150" cy="252" r="8" fill="#b81250"/>';
+  const icons=['💖','🌸','🧸','🌷','🎀','🦋','🌹','✨','🐰','💐','🍓','😻'];
+  for(let i=0;i<28;i++){
+    const d=document.createElement('span');
+    d.className='st';d.textContent=icons[i%icons.length];d.setAttribute('aria-hidden','true');
+    d.style.left=Math.random()*92+'%';
+    d.style.animationDuration=4+Math.random()*4+'s';
+    d.style.animationDelay=Math.random()*4+'s';
+    document.body.appendChild(d);
+  }
+};
+</script>
+</body>
+</html>
