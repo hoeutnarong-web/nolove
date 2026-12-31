@@ -2,98 +2,159 @@
 <html lang="km">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Do you love me?</title>
-<meta name="claude:search" content="A playful love question page asking Do you love me? The No button runs away and only Yes can be pressed. Pressing Yes shows blooming flowers and colorful stickers on a pink background.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you love me? 💖</title>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Kantumruy+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#ffdbe7;--card:#fff8fb;--ink:#7a1140;--yes:#e8246a;--no:#fff;--line:#f59ab8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#3a0d24;--card:#551536;--ink:#ffe0ec;--no:#6d2449;--line:#b84a77}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#3a0d24;--card:#551536;--ink:#ffe0ec;--no:#6d2449;--line:#b84a77}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Kantumruy Pro',sans-serif;display:grid;place-items:center;overflow:hidden;padding:16px;text-align:center}
-main{background:var(--card);border:3px dashed var(--line);border-radius:36px;padding:36px 20px;width:min(100%,420px)}
-.face{font-size:84px;line-height:1.2}
-h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(34px,10vw,46px);margin:12px 0 28px;line-height:1.4}
-.row{display:flex;justify-content:center;align-items:center;gap:20px;min-height:90px}
-button{font:700 22px 'Kantumruy Pro',sans-serif;border-radius:99px;padding:12px 34px;cursor:pointer;border:3px solid var(--yes);touch-action:none}
-#yes{background:var(--yes);color:#fff;transition:transform .2s}
-#no{background:var(--no);color:var(--ink);transition:left .15s,top .15s;white-space:nowrap}
-#no.run{position:fixed;z-index:5}
-#msg{min-height:1.6em;margin:12px 0 0}
-#win{display:none}
-#win h1{margin-bottom:8px}
-svg{width:100%;max-width:300px}
-.bloom{animation:pop .7s both cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
-.st{position:fixed;font-size:42px;pointer-events:none;animation:float linear infinite;top:100%}
-@keyframes float{to{transform:translateY(-120vh) rotate(360deg)}}
+html,body{margin:0;min-height:100%}
+body{font-family:'Kantumruy Pro',sans-serif;color:#6d0f3a;text-align:center;display:flex;min-height:100vh;padding:20px 14px;overflow-x:hidden;background:linear-gradient(135deg,#ff9a9e,#fecfef,#c7b8ff,#ffc3a0);background-size:300% 300%;animation:bg 12s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+main{margin:auto;width:min(100%,440px);background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-radius:32px;padding:30px 20px;box-shadow:0 20px 60px rgba(140,20,80,.25);position:relative;z-index:2}
+section{display:none}
+section.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.face{font-size:80px;line-height:1.3;animation:beat 1.4s infinite}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}}
+h1,h2{font-family:Pacifico,'Kantumruy Pro',cursive;font-weight:400;line-height:1.5;margin:8px 0 20px}
+h1{font-size:40px}h2{font-size:27px}
+button{font:700 18px 'Kantumruy Pro',sans-serif;border:0;border-radius:99px;padding:13px 30px;cursor:pointer;color:#6d0f3a;background:#fff;box-shadow:0 5px 14px rgba(140,20,80,.2)}
+.go{background:linear-gradient(90deg,#ff3d7f,#ff7a59);color:#fff;margin-top:20px}
+.go:disabled{opacity:.4}
+.row{display:flex;justify-content:center;gap:18px;min-height:70px;align-items:center}
+.row .go{margin:0}
+#no.run{position:fixed;z-index:9;white-space:nowrap}
+#msg{min-height:1.6em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border-radius:20px;padding:14px 6px;border:3px solid transparent;font-size:15px}
+.opt b{display:block;font-size:40px}
+.opt.sel{border-color:#ff3d7f;background:#ffe3ee;transform:scale(1.04)}
+input,textarea{width:100%;font:500 17px 'Kantumruy Pro',sans-serif;padding:13px;border:2px solid #ffa6c5;border-radius:16px;margin-bottom:12px;background:#fff;color:#6d0f3a}
+#ticket{background:#fff;border:3px dashed #ff6b9d;border-radius:22px;padding:14px;text-align:left;white-space:pre-line;line-height:2}
+.fx{position:fixed;top:100%;pointer-events:none;z-index:1;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-125vh) rotate(360deg)}}
 </style>
 </head>
 <body>
 <main>
-  <section id="ask">
-    <div class="face" id="face">🥺</div>
+  <section class="on">
+    <div class="face">🥺</div>
+    <h2 id="hello"></h2>
     <h1>Do you love me?</h1>
-    <div class="row"><button id="yes">Yes 💖</button><button id="no" tabindex="-1">No 🙈</button></div>
-    <p id="msg" aria-live="polite"></p>
+    <div class="row"><button class="go" id="yes">Yes 💖</button><button id="no" tabindex="-1">No 🙈</button></div>
+    <p id="msg"></p>
   </section>
-  <section id="win">
-    <h1>Yayyy! 🥰</h1>
-    <p>ខ្ញុំក៏ស្រលាញ់អ្នកដែរ 💕</p>
-    <svg id="flowers" viewBox="0 0 300 300" role="img" aria-label="ភួងផ្កា"></svg>
+  <section>
+    <div class="face">🥰</div>
+    <h2>Yayyy! ដឹងថាស្រលាញ់ហើយ 💕<br>តោះណាត់ជួបគ្នា!</h2>
+    <input type="date" id="date" aria-label="ថ្ងៃណាត់">
+    <input type="time" id="time" value="17:30" aria-label="ម៉ោង">
+    <button class="go next">បន្ទាប់ ➜</button>
+  </section>
+  <section data-key="🍽️ ម្ហូប">
+    <h2>ចង់ញ៉ាំអី? 😋</h2>
+    <div class="grid" data-items="🍲|ស៊ុបឆ្នាំងដី,🥩|សាច់អាំង,🍕|ភីហ្សា,🍣|ស៊ូស៊ី,🍜|មីហឹរ,🍔|ប៊ឺហ្គឺ"></div>
+    <button class="go next" disabled>បន្ទាប់ ➜</button>
+  </section>
+  <section data-key="🥤 ភេសជ្ជៈ">
+    <h2>ផឹកអីដែរ? 🥤</h2>
+    <div class="grid" data-items="🧋|តែគុជ,☕|កាហ្វេ,🥥|ទឹកដូង,🍓|ទឹកក្រឡុក"></div>
+    <button class="go next" disabled>បន្ទាប់ ➜</button>
+  </section>
+  <section data-key="🎡 ដើរលេង">
+    <h2>ញ៉ាំហើយទៅណា? ✨</h2>
+    <div class="grid" data-items="🎬|មើលកុន,🌅|មើលថ្ងៃលិច,🎡|ផ្សាររាត្រី,📸|ថតរូបលេង"></div>
+    <button class="go next" disabled>បន្ទាប់ ➜</button>
+  </section>
+  <section>
+    <h2>ចង់ប្រាប់អីទេ? 💌</h2>
+    <textarea id="note" rows="4" placeholder="សរសេរនៅទីនេះ..."></textarea>
+    <button class="go next">រួចរាល់ 🎉</button>
+  </section>
+  <section>
+    <div class="face">💐</div>
+    <h2>ការណាត់ជួបរបស់យើង 💘</h2>
+    <div id="ticket"></div>
+    <button class="go" id="send">ផ្ញើចម្លើយទៅខ្ញុំ 💌</button>
+    <p id="status"></p>
   </section>
 </main>
 <script>
-const $=id=>document.getElementById(id),no=$('no'),yes=$('yes');
-const texts=['ចុចមិនបានទេ 😜','គិតម្ដងទៀតមើល 🥺','ចុច Yes ទៅណា 💗','រត់ទៀតហើយ 🏃‍♀️','មានតែ Yes ទេ 😘'];
-let n=0;
+// ប្ដូរឈ្មោះគេនៅទីនេះ
+const NAME = "អូនសម្លាញ់";
+
+const $=id=>document.getElementById(id), all=[...document.querySelectorAll('section')];
+const no=$('no'), answers={};
+let step=0, tries=0;
+$('hello').textContent='សួស្ដី '+NAME+' 🌷';
+const d=new Date();
+$('date').min=$('date').value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+function show(i){all[step].classList.remove('on');step=i;all[i].classList.add('on');scrollTo(0,0)}
+
+const texts=['ចុចមិនបានទេ 😜','គិតម្ដងទៀតមើល 🥺','រត់ទៀតហើយ 🏃‍♀️','មានតែ Yes ទេ 😘'];
 function flee(e){
-  if(e&&e.cancelable)e.preventDefault();
-  if(!no.classList.contains('run')){
-    const gap=document.createElement('span');gap.style.width=no.offsetWidth+'px';
-    no.after(gap);document.body.appendChild(no);no.classList.add('run');
-  }
-  const w=no.offsetWidth,h=no.offsetHeight,y=yes.getBoundingClientRect();
-  const px=e&&e.clientX||0,py=e&&e.clientY||0;
+  e.preventDefault();
+  if(!no.classList.contains('run')){document.body.appendChild(no);no.classList.add('run')}
+  const y=$('yes').getBoundingClientRect(), w=no.offsetWidth, h=no.offsetHeight;
   let x,t;
   for(let i=0;i<60;i++){
-    x=12+Math.random()*Math.max(0,innerWidth-w-24);
-    t=40+Math.random()*Math.max(0,innerHeight-h-80);
-    const hitsYes=x<y.right+30&&x+w>y.left-30&&t<y.bottom+30&&t+h>y.top-30;
-    if(!hitsYes&&Math.hypot(x+w/2-px,t+h/2-py)>130)break;
+    x=10+Math.random()*(innerWidth-w-20);
+    t=10+Math.random()*(innerHeight-h-20);
+    const onYes=x<y.right+30&&x+w>y.left-30&&t<y.bottom+30&&t+h>y.top-30;
+    if(!onYes&&Math.hypot(x-(e.clientX||0),t-(e.clientY||0))>150)break;
   }
   no.style.left=x+'px';no.style.top=t+'px';
-  $('msg').textContent=texts[n%texts.length];
-  n++;
-  yes.style.transform='scale('+Math.min(1+n*.04,1.3)+')';
+  $('msg').textContent=texts[tries++%texts.length];
 }
-['pointerenter','pointerdown','click'].forEach(k=>no.addEventListener(k,flee));
-no.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
-addEventListener('pointermove',e=>{
-  if($('ask').hidden)return;
-  const r=no.getBoundingClientRect();
-  if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<80)flee(e);
+['pointerenter','pointerdown','click','touchstart'].forEach(k=>no.addEventListener(k,flee,{passive:false}));
+
+function rain(icons,count){
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.className='fx';s.textContent=icons[i%icons.length];
+    s.style.cssText=`left:${Math.random()*94}%;font-size:${18+Math.random()*28}px;animation-duration:${5+Math.random()*6}s;animation-delay:${Math.random()*5}s`;
+    document.body.appendChild(s);
+  }
+}
+rain(['💗','🤍','💕'],14);
+
+$('yes').onclick=()=>{no.remove();rain(['🌸','🌹','🌷','🎀','🧸','🦋','✨'],30);show(1)};
+
+document.querySelectorAll('.grid').forEach(g=>{
+  const sec=g.parentElement;
+  g.dataset.items.split(',').forEach(item=>{
+    const [icon,name]=item.split('|'), b=document.createElement('button');
+    b.className='opt';b.innerHTML=`<b>${icon}</b>${name}`;
+    b.onclick=()=>{
+      g.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      b.classList.add('sel');
+      answers[sec.dataset.key]=icon+' '+name;
+      sec.querySelector('.next').disabled=false;
+    };
+    g.appendChild(b);
+  });
 });
-yes.onclick=()=>{
-  no.remove();$('ask').hidden=true;$('win').style.display='block';
-  const spots=[[150,70,'#ff4f81'],[85,100,'#ffb000'],[215,100,'#a66bff'],[120,150,'#ff7ab8'],[185,150,'#ff5a4d'],[55,165,'#4db8ff'],[245,165,'#ff86d0']];
-  let s=spots.map(p=>`<path d="M150 290Q${p[0]} 230 ${p[0]} ${p[1]}" stroke="#3f9b52" stroke-width="5" fill="none"/>`).join('');
-  s+=spots.map((p,i)=>{
-    let f='';
-    for(let a=0;a<360;a+=60)f+=`<ellipse cx="${p[0]}" cy="${p[1]-20}" rx="14" ry="22" fill="${p[2]}" transform="rotate(${a} ${p[0]} ${p[1]})"/>`;
-    return `<g class="bloom" style="animation-delay:${i*.18}s">${f}<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="#ffe14d"/></g>`;
-  }).join('');
-  $('flowers').innerHTML=s+'<path d="M150 252l-34-17v34zM150 252l34-17v34z" fill="#e8246a"/><circle cx="150" cy="252" r="8" fill="#b81250"/>';
-  const icons=['💖','🌸','🧸','🌷','🎀','🦋','🌹','✨','🐰','💐','🍓','😻'];
-  for(let i=0;i<28;i++){
-    const d=document.createElement('span');
-    d.className='st';d.textContent=icons[i%icons.length];d.setAttribute('aria-hidden','true');
-    d.style.left=Math.random()*92+'%';
-    d.style.animationDuration=4+Math.random()*4+'s';
-    d.style.animationDelay=Math.random()*4+'s';
-    document.body.appendChild(d);
+
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>{
+  if(step===1&&(!$('date').value||!$('time').value))return alert('សូមជ្រើសថ្ងៃ និងម៉ោងសិន 🥺');
+  show(step+1);
+  if(step===all.length-1){
+    let text=`📅 ថ្ងៃ៖ ${$('date').value.split('-').reverse().join('/')}\n⏰ ម៉ោង៖ ${$('time').value}`;
+    for(const k in answers)text+=`\n${k}៖ ${answers[k]}`;
+    if($('note').value.trim())text+=`\n💌 ${$('note').value.trim()}`;
+    $('ticket').textContent=text;
+  }
+});
+
+$('send').onclick=async()=>{
+  const text='Yes ខ្ញុំស្រលាញ់អ្នក 💖\n'+$('ticket').textContent;
+  try{
+    if(navigator.share){await navigator.share({text});return}
+    await navigator.clipboard.writeText(text);
+    $('status').textContent='Copy រួចហើយ! Paste ផ្ញើមកខ្ញុំណា 😘';
+  }catch(e){
+    $('status').textContent='សូមថតអេក្រង់ ហើយផ្ញើមកខ្ញុំណា 📸';
   }
 };
 </script>
